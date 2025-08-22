@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致最特别的你 - 七夕告白</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffd6e7 0%, #fff8fb 100%);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* 樱花瓣容器 */
+        .petals-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        /* 优化的樱花瓣样式 */
+        .petal {
+            position: absolute;
+            background: linear-gradient(45deg, #ffb7d5, #ffdfeb);
+            border-radius: 50% 50% 50% 0;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            opacity: 0.9;
+            transform-origin: center;
+        }
+        
+        /* 主容器 */
+        .container {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+            padding: 30px;
+            max-width: 90%;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* 标题样式 */
+        .title {
+            font-size: 2.8rem;
+            color: #e84393;
+            margin-bottom: 1.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1.5s ease-out;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        /* 副标题样式 */
+        .subtitle {
+            font-size: 1.4rem;
+            color: #fd79a8;
+            margin-bottom: 3rem;
+            animation: fadeIn 2s ease-out;
+            font-weight: 500;
+        }
+        
+        /* 心形按钮容器 */
+        .heart-container {
+            display: inline-block;
+            position: relative;
+            animation: pulse 3s infinite 3s;
+            filter: drop-shadow(0 5px 15px rgba(232, 67, 147, 0.4));
+        }
+        
+        /* 优化的心形按钮 */
+        .heart-btn {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(145deg, #fd79a8, #e84393);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: heartbeat 1.8s infinite;
+            overflow: hidden;
+        }
+        
+        .heart-btn:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0)
+            );
+            transform: rotate(45deg);
+            transition: all 0.4s ease;
+        }
+        
+        .heart-btn:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 15px 30px rgba(232, 67, 147, 0.5);
+        }
+        
+        .heart-btn:hover:before {
+            transform: rotate(45deg) translate(30%, 30%);
+        }
+        
+        /* 按钮文字 */
+        .btn-text {
+            position: absolute;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            z-index: 1;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        /* 底部文字 */
+        .footer {
+            margin-top: 3.5rem;
+            color: #e84393;
+            font-size: 1.2rem;
+            animation: fadeIn 3s ease-out;
+            font-weight: 500;
+        }
+        
+        /* 加载进度条 */
+        .progress-container {
+            width: 250px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            margin: 25px auto;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #fd79a8, #e84393);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+        
+        /* 音乐控制按钮 */
+        .music-control {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .music-control:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .music-control i {
+            color: #e84393;
+            font-size: 24px;
+        }
+        
+        /* 爱心轨迹元素 */
+        .heart-cursor {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #fd79a8, #e84393);
+            clip-path: path("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        /* 涟漪效果 */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple 0.8s linear;
+            pointer-events: none;
+        }
+        
+        /* 音乐播放器样式 */
+        .music-player {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: #e84393;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 5;
+        }
+        
+        .music-title {
+            font-weight: 500;
+        }
+        
+        /* 动画定义 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.12); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes ripple {
+            to {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10%) rotate(0deg);
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .heart-btn {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .footer {
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 樱花瓣容器 -->
+    <div class="petals-container" id="petals-container"></div>
+    
+    <!-- 主内容容器 -->
+    <div class="container">
+        <h1 class="title">致最特别的你</h1>
+        <p class="subtitle">点击开启我的心意</p>
+        
+        <div class="heart-container">
+            <button class="heart-btn" id="heart-btn">
+                <span class="btn-text">开启七夕礼物信</span>
+            </button>
+        </div>
+        
+        <div class="progress-container" id="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <p class="footer">献给亲爱的玥玥</p>
+    </div>
+    
+    <!-- 音乐控制按钮 -->
+    <button class="music-control" id="music-control">
+        <i class="fas fa-volume-mute"></i>
+    </button>
+    
+    <!-- 音乐信息显示 -->
+    <div class="music-player">
+        <i class="fas fa-music"></i>
+        <span class="music-title">正在播放: 褪黑素 - 江浩南</span>
+    </div>
+    
+    <!-- 背景音乐 -->
+    <audio id="bg-music" loop>
+        <source src="https://music.163.com/song/media/outer/url?id=1964444487.mp3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const heartBtn = document.getElementById('heart-btn');
+            const progressContainer = document.getElementById('progress-container');
+            const progressBar = document.getElementById('progress-bar');
+            const musicControl = document.getElementById('music-control');
+            const bgMusic = document.getElementById('bg-music');
+            const petalsContainer = document.getElementById('petals-container');
+            
+            let musicPlaying = false;
+            let hearts = []; // 存储爱心轨迹元素
+            
+            // 创建优化的樱花瓣
+            function createPetals() {
+                const petalCount = 25; // 花瓣数量
+                
+                for (let i = 0; i < petalCount; i++) {
+                    setTimeout(() => {
+                        const petal = document.createElement('div');
+                        petal.className = 'petal';
+                        
+                        // 随机大小、位置和动画
+                        const size = 12 + Math.random() * 15;
+                        const left = Math.random() * 100;
+                        const delay = Math.random() * 8;
+                        const duration = 10 + Math.random() * 10;
+                        
+                        petal.style.width = `${size}px`;
+                        petal.style.height = `${size}px`;
+                        petal.style.left = `${left}vw`;
+                        petal.style.top = '-30px';
+                        petal.style.opacity = (0.5 + Math.random() * 0.5);
+                        petal.style.animation = `fall ${duration}s linear ${delay}s infinite`;
+                        
+                        // 随机旋转和颜色渐变
+                        const hueRotate = Math.random() * 360;
+                        petal.style.filter = `hue-rotate(${hueRotate}deg)`;
+                        
+                        petalsContainer.appendChild(petal);
+                    }, i * 400);
+                }
+            }
+            
+            // 创建涟漪效果
+            function createRipple(e) {
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                
+                // 计算位置和大小
+                const size = heartBtn.offsetWidth;
+                const x = e.offsetX;
+                const y = e.offsetY;
+                
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${x - size/2}px`;
+                ripple.style.top = `${y - size/2}px`;
+                
+                heartBtn.appendChild(ripple);
+                
+                // 动画结束后移除元素
+                setTimeout(() => {
+                    ripple.remove();
+                }, 800);
+            }
+            
+            // 处理点击事件
+            function handleClick() {
+                // 显示进度条
+                progressContainer.style.display = 'block';
+                
+                // 模拟进度加载
+                let width = 0;
+                const interval = setInterval(() => {
+                    if (width >= 100) {
+                        clearInterval(interval);
+                        // 跳转到目标页面
+                        window.location.href = 'http://biaobai1.moxuangenet.com/love.php?id=WLbY04H';
+                    } else {
+                        width += 5;
+                        progressBar.style.width = `${width}%`;
+                    }
+                }, 100);
+            }
+            
+            // 切换背景音乐
+            function toggleMusic() {
+                if (musicPlaying) {
+                    bgMusic.pause();
+                    musicControl.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                } else {
+                    bgMusic.play().catch(e => {
+                        console.log('自动播放受阻，需要用户交互:', e);
+                    });
+                    musicControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+                musicPlaying = !musicPlaying;
+            }
+            
+            // 创建鼠标轨迹爱心
+            function createHeartTrail(e) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-cursor';
+                
+                heart.style.left = `${e.pageX - 10}px`;
+                heart.style.top = `${e.pageY - 10}px`;
+                heart.style.opacity = '0.8';
+                
+                document.body.appendChild(heart);
+                hearts.push(heart);
+                
+                // 移除旧的爱心
+                if (hearts.length > 12) {
+                    const oldHeart = hearts.shift();
+                    oldHeart.remove();
+                }
+                
+                // 逐渐消失
+                setTimeout(() => {
+                    heart.style.opacity = '0';
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                    }, 300);
+                }, 1000);
+            }
+            
+            // 添加事件监听器
+            heartBtn.addEventListener('click', function(e) {
+                createRipple(e);
+                handleClick();
+            });
+            
+            musicControl.addEventListener('click', toggleMusic);
+            
+            document.addEventListener('mousemove', function(e) {
+                createHeartTrail(e);
+            });
+            
+            // 初始化
+            createPetals();
+            
+            // 3秒后添加脉冲动画提示
+            setTimeout(() => {
+                heartBtn.style.animation = 'pulse 2s infinite, heartbeat 2s infinite';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
